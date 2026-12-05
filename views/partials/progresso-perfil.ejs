@@ -1,3 +1,35 @@
+<style>
+  .profile-progress .progress-track {
+    height: 0.75rem;
+    overflow: hidden;
+    border-radius: 999px;
+    background: var(--trilha);
+  }
+
+  .profile-progress .progress-fill {
+    display: block;
+    width: var(--profile-progress);
+    height: 100%;
+    border-radius: inherit;
+    background: var(--verde);
+  }
+
+  .profile-progress .progress-fill.is-complete {
+    animation: profile-progress-complete 1.5s ease-out forwards;
+  }
+
+  @keyframes profile-progress-complete {
+    from { width: 100%; }
+    to { width: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .profile-progress .progress-fill.is-complete {
+      animation: none;
+      width: 0;
+    }
+  }
+</style>
 <section class="profile-progress" aria-labelledby="progresso-perfil-titulo">
   <div class="profile-progress-heading">
     <div>
@@ -6,14 +38,22 @@
     </div>
     <strong class="profile-progress-percent" aria-hidden="true"><%= conclusaoPerfil.percentual %>%</strong>
   </div>
-  <progress
+  <div
     class="progress-track"
-    max="100"
-    value="<%= conclusaoPerfil.percentual %>"
+    role="progressbar"
     aria-label="Conclusão do perfil"
+    aria-valuemin="0"
+    aria-valuemax="100"
+    aria-valuenow="<%= conclusaoPerfil.percentual %>"
     aria-valuetext="<%= conclusaoPerfil.percentual %>% do perfil preenchido"
     aria-describedby="progresso-perfil-descricao"
-  ><%= conclusaoPerfil.percentual %>%</progress>
+  >
+    <span
+      class="progress-fill <%= conclusaoPerfil.percentual === 100 ? 'is-complete' : '' %>"
+      style="--profile-progress: <%= conclusaoPerfil.percentual %>%"
+      aria-hidden="true"
+    ></span>
+  </div>
   <% if (conclusaoPerfil.faltantes.length) { %>
     <p id="progresso-perfil-descricao" class="profile-progress-description">Complete os campos abaixo para apresentar melhor seu perfil.</p>
     <ul class="profile-missing-fields" aria-label="Campos que faltam preencher">
